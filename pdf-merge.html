@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF Files - Free, No Upload | SmartKit Tool</title>
+<meta name="description" content="Combine several PDF files into one for free. Reorder the files, then download a single PDF. Your files never leave your device.">
+<meta name="theme-color" content="#0d7c66">
+<meta property="og:title" content="Merge PDF Files - Free, No Upload | SmartKit Tool">
+<meta property="og:description" content="Combine several PDF files into one for free. Reorder the files, then download a single PDF. Your files never leave your device.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c66'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+.drop{display:block;position:relative;border:2px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop strong{display:block;font-size:18px}
+.drop small{color:var(--muted)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.pdfb{width:52px;height:52px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{font-size:13px;color:var(--muted)}
+.acts{display:flex;gap:4px;flex:none}
+.acts .icon-btn{margin:0;width:40px;height:40px}
+.acts .icon-btn:disabled{opacity:.35;cursor:default}
+.acts .del{color:#b3261e}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+a.btn{display:inline-grid;place-items:center;text-decoration:none}
+.picked{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.result{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.gap{margin-top:18px}
+</style>
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-cat="pdf">
+<header><div class="wrap">
+  <a class="logo" href="index.html"><span class="mark">S</span>SmartKit Tool</a>
+  <nav>
+    <a href="#faq">FAQ</a><a href="about.html">About</a>
+    <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">◐</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Merge <em>PDF files</em> into one</h1>
+    <p class="lead">Combine several PDFs into a single file. Your files stay on your device and are never uploaded.</p>
+    <p class="lead" style="font-size:15px;margin-top:6px">একাধিক PDF জোড়া লাগিয়ে একটি PDF বানান। ফাইল আপনার ফোনেই থাকে, কোথাও আপলোড হয় না।</p>
+    <ul class="pills"><li>Free</li><li>No sign-up</li><li>Private, runs in your browser</li></ul>
+  </section>
+
+  <section class="bench" aria-label="Merge PDF tool">
+    <div class="work">
+      <label class="drop" id="drop">
+        <input type="file" id="picker" accept="application/pdf,.pdf" multiple>
+        <strong>Choose PDF files</strong>
+        <small>Tap here or drop files. You can add more later. PDF ফাইল বাছাই করুন।</small>
+      </label>
+
+      <ul class="files gap" id="list"></ul>
+      <p class="picked" id="picked"></p>
+      <p id="message" role="status"></p>
+      <p id="err" role="alert"></p>
+
+      <div class="row end">
+        <button class="btn" id="make" disabled>Merge PDF</button>
+        <button class="btn ghost" id="clear" type="button" hidden>Clear all</button>
+      </div>
+      <div class="result" id="result" hidden></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How to merge PDF files</h2>
+    <ol class="lead">
+      <li>Choose two or more PDF files from your phone or computer.</li>
+      <li>Use the arrow buttons to put the files in the order you want.</li>
+      <li>Select Merge PDF. One combined PDF downloads right away.</li>
+    </ol>
+  </section>
+
+  <section class="block faq" id="faq">
+    <h2>Common questions</h2>
+    <details><summary>Are my PDFs uploaded anywhere?</summary><p>No. The files are combined inside your browser, so your documents stay on your device.</p></details>
+    <details><summary>How many files can I merge?</summary><p>There is no fixed limit. On a phone, a few files or up to about 100 MB in total works best. Very large files can make the browser slow.</p></details>
+    <details><summary>Why can't a PDF be added?</summary><p>Password-protected or damaged PDFs cannot be read. Remove the password in your PDF app first, then try again.</p></details>
+    <details><summary>আবেদনের কাগজপত্র একটি PDF করতে চাইলে কী করব?</summary><p>প্রতিটি কাগজ আলাদা PDF বা ছবি হিসেবে রাখুন। ছবি হলে আগে JPG to PDF টুলে PDF বানিয়ে নিন, তারপর এখানে সব PDF সিরিয়াল অনুযায়ী সাজিয়ে Merge করুন।</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div>© <span id="y">2026</span> SmartKit Tool</div>
+  <div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(function(){
+  document.getElementById('theme').addEventListener('click',function(){
+    var n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=n;
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  var files=[],nextId=1,lastUrl=null;
+  var $=function(id){return document.getElementById(id)};
+  var picker=$('picker'),drop=$('drop'),list=$('list'),make=$('make'),clearBtn=$('clear'),
+      msg=$('message'),errEl=$('err'),picked=$('picked'),result=$('result');
+
+  function setStatus(m,isErr){msg.textContent=isErr?'':(m||'');errEl.textContent=isErr?(m||''):''}
+  function fmtSize(b){return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB'}
+  function tick(){return new Promise(function(r){setTimeout(r,0)})}
+  function clearResult(){
+    if(lastUrl){URL.revokeObjectURL(lastUrl);lastUrl=null}
+    result.hidden=true;result.innerHTML='';
+  }
+
+  async function addFiles(fl){
+    if(!window.PDFLib){setStatus('The PDF library did not load. Check your internet connection and try again.',true);return}
+    var arr=Array.prototype.slice.call(fl),bad=[],notPdf=0;
+    clearResult();setStatus('Reading files\u2026');
+    for(var i=0;i<arr.length;i++){
+      var f=arr[i];
+      if(!(f.type==='application/pdf'||/\.pdf$/i.test(f.name))){notPdf++;continue}
+      try{
+        var buf=await f.arrayBuffer();
+        var doc=await PDFLib.PDFDocument.load(buf);
+        files.push({id:nextId++,file:f,pages:doc.getPageCount()});
+      }catch(e){bad.push(f.name)}
+      await tick();
+    }
+    var parts=[];
+    if(notPdf)parts.push(notPdf+' file(s) skipped because they are not PDFs.');
+    if(bad.length)parts.push('Could not read: '+bad.join(', ')+' (it may be password-protected or damaged).');
+    setStatus(parts.join(' '),parts.length>0);
+    render();
+  }
+
+  function iconBtn(label,aria,disabled,fn){
+    var el=document.createElement('button');
+    el.type='button';el.className='icon-btn';el.textContent=label;
+    el.setAttribute('aria-label',aria);el.disabled=disabled;el.onclick=fn;return el;
+  }
+
+  function render(){
+    list.innerHTML='';
+    var total=0;
+    files.forEach(function(item,i){
+      total+=item.pages;
+      var li=document.createElement('li');
+      var badge=document.createElement('div');badge.className='pdfb';badge.textContent='PDF';
+      var meta=document.createElement('div');meta.className='meta';
+      var b=document.createElement('b');b.textContent=(i+1)+'. '+item.file.name;
+      var s=document.createElement('span');s.textContent=item.pages+' page'+(item.pages>1?'s':'')+' \u00b7 '+fmtSize(item.file.size);
+      meta.appendChild(b);meta.appendChild(s);
+      var act=document.createElement('div');act.className='acts';
+      act.appendChild(iconBtn('\u2191','Move up',i===0,function(){move(i,-1)}));
+      act.appendChild(iconBtn('\u2193','Move down',i===files.length-1,function(){move(i,1)}));
+      var del=iconBtn('\u2715','Remove',false,function(){remove(i)});del.classList.add('del');act.appendChild(del);
+      li.appendChild(badge);li.appendChild(meta);li.appendChild(act);list.appendChild(li);
+    });
+    picked.textContent=files.length===0?'':files.length===1?'Add at least one more PDF to merge.':files.length+' files \u00b7 '+total+' pages in total';
+    make.disabled=files.length<2;
+    clearBtn.hidden=files.length===0;
+  }
+  function move(i,d){var j=i+d;if(j<0||j>=files.length)return;var t=files[i];files[i]=files[j];files[j]=t;clearResult();render()}
+  function remove(i){files.splice(i,1);clearResult();render()}
+  clearBtn.onclick=function(){files=[];clearResult();setStatus('');render()};
+
+  picker.onchange=function(){addFiles(picker.files);picker.value=''};
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer)addFiles(e.dataTransfer.files)});
+
+  make.onclick=async function(){
+    if(!window.PDFLib){setStatus('The PDF library did not load. Check your internet connection and try again.',true);return}
+    make.disabled=true;clearResult();setStatus('');
+    try{
+      var out=await PDFLib.PDFDocument.create(),pageCount=0;
+      for(var i=0;i<files.length;i++){
+        setStatus('Merging file '+(i+1)+' of '+files.length+'\u2026');
+        await tick();
+        var buf=await files[i].file.arrayBuffer();
+        var src=await PDFLib.PDFDocument.load(buf);
+        var pages=await out.copyPages(src,src.getPageIndices());
+        pages.forEach(function(p){out.addPage(p);pageCount++});
+      }
+      var bytes=await out.save();
+      var blob=new Blob([bytes],{type:'application/pdf'});
+      lastUrl=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=lastUrl;a.download='smartkit-merged.pdf';
+      document.body.appendChild(a);a.click();a.remove();
+      setStatus('Done. Your merged PDF has '+pageCount+' page'+(pageCount>1?'s':'')+' ('+fmtSize(blob.size)+').',false);
+      var again=document.createElement('a');again.className='btn ghost';again.href=lastUrl;again.download='smartkit-merged.pdf';again.textContent='Download again';
+      result.appendChild(again);result.hidden=false;
+    }catch(e){
+      setStatus('Something went wrong while merging. One of the files may be damaged. Remove it and try again.',true);
+    }
+    make.disabled=files.length<2;
+  };
+  render();
+})();
+</script>
+</body>
+</html>
