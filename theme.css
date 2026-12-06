@@ -52,3 +52,8 @@ body:not([data-cat]) h1 em{background-image:linear-gradient(90deg,var(--c-text),
 .card.sm h3{font-size:16px}
 .card.sm p{font-size:14px}
 @media (max-width:520px){.cards.sm{grid-template-columns:1fr 1fr}.card.sm p{display:none}}
+
+/* utilities category (amber) */
+:root{--c-util:#c2570c;--c2-util:#e07b1a;--cs-util:#fff1e0}
+:root[data-theme=dark]{--c-util:#ffb066;--c2-util:#f59a3d;--cs-util:#3a2411}
+[data-cat=util]{--c:var(--c-util);--c2:var(--c2-util);--cs:var(--cs-util)}

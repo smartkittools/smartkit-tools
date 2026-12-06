@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Converter: JPG, PNG, WebP - Free | SmartKit Tool</title>
+<meta name="description" content="Convert images between JPG, PNG and WebP for free. Private, runs in your browser, no upload.">
+<meta name="theme-color" content="#0d7c66">
+<meta property="og:title" content="Image Converter: JPG, PNG, WebP - Free | SmartKit Tool">
+<meta property="og:description" content="Convert images between JPG, PNG and WebP for free. Private, runs in your browser, no upload.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c66'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+.drop{display:block;position:relative;border:2px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop strong{display:block;font-size:18px}
+.drop small{color:var(--muted)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--bg);flex:none}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{font-size:13px;color:var(--muted)}
+.acts{display:flex;gap:4px;flex:none}
+.acts .icon-btn{margin:0;width:40px;height:40px}
+.acts .icon-btn:disabled{opacity:.35;cursor:default}
+.acts .del{color:#b3261e}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+a.btn{display:inline-grid;place-items:center;text-decoration:none}
+.picked{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.result{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.result img{display:block;max-width:100%;max-height:320px;margin:0 auto 14px;border-radius:12px;border:1px solid var(--line)}
+.gap{margin-top:18px}
+.files li .btn{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+.bad{color:#b3261e}
+canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.badge{width:52px;height:52px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.bad{color:#b3261e}
+</style>
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-cat="img">
+<header><div class="wrap">
+  <a class="logo" href="index.html"><span class="mark">S</span>SmartKit Tool</a>
+  <nav>
+    <a href="index.html#faq">FAQ</a><a href="about.html">About</a>
+    <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">◐</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Convert images between <em>JPG, PNG and WebP</em></h1>
+    <p class="lead">Change the format of your photos in seconds. Your files stay on your device and are never uploaded.</p>
+    <p class="lead" style="font-size:15px;margin-top:6px">ছবির ফরম্যাট বদলান। ফাইল আপনার ফোনেই থাকে, কোথাও আপলোড হয় না।</p>
+    <ul class="pills"><li>Free</li><li>No sign-up</li><li>Private, runs in your browser</li></ul>
+  </section>
+  <section class="bench"><div class="work">
+    <label class="drop" id="drop"><input type="file" id="picker" accept="image/*" multiple><strong>Choose images</strong><small>JPG, PNG or WebP. Tap here or drop files. ছবি বাছাই করুন।</small></label>
+    <p class="hint" style="margin:18px 0 0;font-weight:700">Convert to</p>
+    <div class="tiles" id="fmt"></div>
+    <div class="grid" id="qwrap"><label>Quality<select id="q"><option value="0.92">High</option><option value="0.8" selected>Medium (smaller file)</option><option value="0.6">Low (smallest file)</option></select></label></div>
+    <ul class="files" id="list"></ul>
+    <p id="message" role="status"></p><p id="err" role="alert"></p>
+    <div class="row end"><button class="btn" id="go" disabled>Convert</button><button class="btn ghost" id="clear" hidden>Clear all</button></div>
+    <div class="result" id="result" hidden><h3 style="margin:0 0 6px">Converted files</h3><ul class="files" id="out"></ul></div>
+  </div></section>
+  <section class="block"><h2>How to convert an image</h2><ol class="lead"><li>Choose one or more images.</li><li>Pick JPG, PNG or WebP.</li><li>Select Convert and download each file.</li></ol></section>
+  <section class="block faq" id="faq"><h2>Common questions</h2><details><summary>Are my files uploaded anywhere?</summary><p>No. Everything happens inside your browser and your files stay on your device.</p></details><details><summary>Can I convert PNG with a transparent background to JPG?</summary><p>Yes. JPG has no transparency, so transparent areas become white.</p></details><details><summary>Which format should I choose?</summary><p>JPG for photos, PNG for graphics and screenshots, WebP for smaller files on websites.</p></details><details><summary>JPG থেকে PNG কীভাবে করব?</summary><p>ছবি বাছাই করে PNG বেছে নিন এবং Convert চাপুন। তারপর প্রতিটি ছবির পাশের Download চাপুন।</p></details></section>
+</main>
+<footer><div class="wrap">
+  <div>© <span id="y">2026</span> SmartKit Tool</div>
+  <div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a></div>
+</div></footer>
+
+
+
+<script>
+(function(){
+  document.getElementById('theme').addEventListener('click',function(){
+    var n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=n;
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+  document.getElementById('y').textContent=new Date().getFullYear();
+  var $=function(id){return document.getElementById(id)};
+  function fmt(b){return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB'}
+  var msg=$('message'),errEl=$('err');
+  function setStatus(m,e){msg.textContent=e?'':(m||'');errEl.textContent=e?(m||''):''}
+  function loadImage(u){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im)};im.onerror=rej;im.src=u})}
+  function tick(){return new Promise(function(r){setTimeout(r,0)})}
+  function dropzone(drop,picker,cb){
+    picker.onchange=function(){cb(picker.files);picker.value=''};
+    ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(v){v.preventDefault();drop.classList.add('over')})});
+    ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(v){v.preventDefault();drop.classList.remove('over')})});
+    drop.addEventListener('drop',function(v){if(v.dataTransfer)cb(v.dataTransfer.files)});
+  }
+  function tiles(box,opts,def,cb){
+    opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='tile';b.textContent=o[1];b.dataset.v=o[0];
+      b.onclick=function(){sel(o[0]);cb(o[0])};box.appendChild(b)});
+    function sel(v){Array.prototype.forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c.dataset.v===v)})}
+    sel(def);
+  }
+  function iconBtn(l,a,d,f){var el=document.createElement('button');el.type='button';el.className='icon-btn';el.textContent=l;el.setAttribute('aria-label',a);el.disabled=d;el.onclick=f;return el}
+
+  var files=[],target='jpg',list=$('list'),go=$('go'),clearBtn=$('clear'),out=$('out'),result=$('result');
+  var MIME={jpg:'image/jpeg',png:'image/png',webp:'image/webp'};
+  tiles($('fmt'),[['jpg','JPG'],['png','PNG'],['webp','WebP']],'jpg',function(v){target=v;$('qwrap').hidden=(v==='png')});
+  function render(){
+    list.innerHTML='';
+    files.forEach(function(f,i){
+      var li=document.createElement('li'),im=document.createElement('img');im.className='thumb';im.src=f.url;im.alt='';
+      var m=document.createElement('div');m.className='meta';m.innerHTML='<b></b><span></span>';m.firstChild.textContent=(i+1)+'. '+f.file.name;m.lastChild.textContent=fmt(f.file.size);
+      var a=document.createElement('div');a.className='acts';var d=iconBtn('\u2715','Remove',false,function(){URL.revokeObjectURL(f.url);files.splice(i,1);render()});d.classList.add('del');a.appendChild(d);
+      li.appendChild(im);li.appendChild(m);li.appendChild(a);list.appendChild(li);
+    });
+    go.disabled=!files.length;clearBtn.hidden=!files.length;
+  }
+  dropzone($('drop'),$('picker'),function(fl){
+    var sk=0;Array.prototype.forEach.call(fl,function(f){if(f.type.indexOf('image/')===0)files.push({file:f,url:URL.createObjectURL(f)});else sk++});
+    setStatus(sk?sk+' file(s) skipped because they are not images.':'',!!sk);result.hidden=true;render();
+  });
+  clearBtn.onclick=function(){files.forEach(function(f){URL.revokeObjectURL(f.url)});files=[];result.hidden=true;setStatus('');render()};
+  go.onclick=async function(){
+    go.disabled=true;out.innerHTML='';result.hidden=true;setStatus('');var q=parseFloat($('q').value),ok=0,bad=[];
+    for(var i=0;i<files.length;i++){
+      setStatus('Converting '+(i+1)+' of '+files.length+'\u2026');await tick();
+      try{
+        var im=await loadImage(files[i].url),sc=Math.min(1,5000/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');
+        cv.width=Math.round(im.naturalWidth*sc);cv.height=Math.round(im.naturalHeight*sc);
+        var cx=cv.getContext('2d');if(target==='jpg'){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)}cx.drawImage(im,0,0,cv.width,cv.height);
+        var blob=await new Promise(function(r){cv.toBlob(r,MIME[target],q)});cv.width=cv.height=0;
+        if(!blob||blob.type!==MIME[target])throw new Error('type');
+        var u=URL.createObjectURL(blob),name=files[i].file.name.replace(/\.[^.]+$/,'')+'.'+target;
+        var li=document.createElement('li'),t=document.createElement('img');t.className='thumb';t.src=u;t.alt='';
+        var m=document.createElement('div');m.className='meta';m.innerHTML='<b></b><span></span>';m.firstChild.textContent=name;m.lastChild.textContent=fmt(files[i].file.size)+' \u2192 '+fmt(blob.size);
+        var a=document.createElement('a');a.className='btn ghost';a.textContent='Download';a.href=u;a.download=name;
+        li.appendChild(t);li.appendChild(m);li.appendChild(a);out.appendChild(li);ok++;
+      }catch(e){bad.push(files[i].file.name)}
+    }
+    result.hidden=!ok;
+    if(bad.length)setStatus('Could not convert: '+bad.join(', ')+'. Your browser may not support this format.',true);else setStatus('Done. '+ok+' file'+(ok>1?'s':'')+' converted.',false);
+    go.disabled=false;
+  };
+  render();
+
+})();
+</script>
+</body>
+</html>

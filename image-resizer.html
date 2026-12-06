@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize Image Online by Pixels or Percent - Free | SmartKit Tool</title>
+<meta name="description" content="Resize a photo to an exact width and height or a percentage. Free, private, runs in your browser.">
+<meta name="theme-color" content="#0d7c66">
+<meta property="og:title" content="Resize Image Online by Pixels or Percent - Free | SmartKit Tool">
+<meta property="og:description" content="Resize a photo to an exact width and height or a percentage. Free, private, runs in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7c66'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+.drop{display:block;position:relative;border:2px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop strong{display:block;font-size:18px}
+.drop small{color:var(--muted)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.files{list-style:none;margin:0;padding:0}
+.files li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--bg);flex:none}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{font-size:13px;color:var(--muted)}
+.acts{display:flex;gap:4px;flex:none}
+.acts .icon-btn{margin:0;width:40px;height:40px}
+.acts .icon-btn:disabled{opacity:.35;cursor:default}
+.acts .del{color:#b3261e}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+a.btn{display:inline-grid;place-items:center;text-decoration:none}
+.picked{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.result{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.result img{display:block;max-width:100%;max-height:320px;margin:0 auto 14px;border-radius:12px;border:1px solid var(--line)}
+.gap{margin-top:18px}
+.files li .btn{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+.bad{color:#b3261e}
+canvas{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.badge{width:52px;height:52px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.bad{color:#b3261e}
+</style>
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-cat="img">
+<header><div class="wrap">
+  <a class="logo" href="index.html"><span class="mark">S</span>SmartKit Tool</a>
+  <nav>
+    <a href="index.html#faq">FAQ</a><a href="about.html">About</a>
+    <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">◐</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Resize <em>image</em> by pixels or percent</h1>
+    <p class="lead">Set a new width and height, keep the proportions, and download. Your image never leaves your device.</p>
+    <p class="lead" style="font-size:15px;margin-top:6px">ছবির মাপ পিক্সেলে বদলান। ছবি আপনার ফোনেই থাকে, আপলোড হয় না।</p>
+    <ul class="pills"><li>Free</li><li>No sign-up</li><li>Private, runs in your browser</li></ul>
+  </section>
+  <section class="bench"><div class="work">
+    <label class="drop" id="drop"><input type="file" id="picker" accept="image/*" ><strong>Choose an image</strong><small>JPG, PNG or WebP. ছবি বাছাই করুন।</small></label>
+    <p class="picked" id="picked" style="margin:12px 0 0;font-size:14px;color:var(--muted)"></p>
+    <p class="hint" style="margin:18px 0 0;font-weight:700">Quick size</p>
+    <div class="tiles" id="pct"></div>
+    <div class="grid">
+      <label class="half" for="w">Width (px)<input type="number" id="w" min="1" max="10000" inputmode="numeric"></label>
+      <label class="half" for="h">Height (px)<input type="number" id="h" min="1" max="10000" inputmode="numeric"></label>
+      <label class="half">Save as<select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+      <label class="half">Quality<select id="q"><option value="0.92">High</option><option value="0.8" selected>Medium</option><option value="0.6">Low</option></select></label>
+    </div>
+    <div class="row"><label><input type="checkbox" id="lock" checked> Keep proportions</label></div>
+    <p id="message" role="status"></p><p id="err" role="alert"></p>
+    <div class="row end"><button class="btn" id="go" disabled>Resize image</button></div>
+    <div class="result" id="result" hidden>
+      <canvas id="prev"></canvas>
+      <div class="stats gap"><div class="stat hl"><b id="sDim">0</b><span>New size (px)</span></div><div class="stat"><b id="sFile">0</b><span>File size</span></div></div>
+      <a class="btn" id="dl" href="#" download="resized.jpg">Download image</a>
+    </div>
+  </div></section>
+  <section class="block"><h2>How to resize an image</h2><ol class="lead"><li>Choose your image.</li><li>Type a new width or height, or tap 25%, 50% or 75%.</li><li>Select Resize image and download the result.</li></ol></section>
+  <section class="block faq" id="faq"><h2>Common questions</h2><details><summary>Are my files uploaded anywhere?</summary><p>No. Everything happens inside your browser and your files stay on your device.</p></details><details><summary>Will resizing reduce the quality?</summary><p>Making an image smaller keeps it sharp. Making it much larger can look soft, because no new detail is added.</p></details><details><summary>How do I get an exact size like 300 x 300?</summary><p>Turn off Keep proportions, then type 300 in both boxes. The picture may look stretched, so crop it first if the shape matters.</p></details><details><summary>ছবির সাইজ পিক্সেলে কীভাবে বদলাব?</summary><p>ছবি বাছাই করে চওড়া ও উচ্চতা লিখুন, তারপর Resize image চাপুন।</p></details></section>
+</main>
+<footer><div class="wrap">
+  <div>© <span id="y">2026</span> SmartKit Tool</div>
+  <div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a></div>
+</div></footer>
+
+
+
+<script>
+(function(){
+  document.getElementById('theme').addEventListener('click',function(){
+    var n=document.documentElement.dataset.theme==='dark'?'light':'dark';
+    document.documentElement.dataset.theme=n;
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+  document.getElementById('y').textContent=new Date().getFullYear();
+  var $=function(id){return document.getElementById(id)};
+  function fmt(b){return b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB'}
+  var msg=$('message'),errEl=$('err');
+  function setStatus(m,e){msg.textContent=e?'':(m||'');errEl.textContent=e?(m||''):''}
+  function loadImage(u){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im)};im.onerror=rej;im.src=u})}
+  function tick(){return new Promise(function(r){setTimeout(r,0)})}
+  function dropzone(drop,picker,cb){
+    picker.onchange=function(){cb(picker.files);picker.value=''};
+    ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(v){v.preventDefault();drop.classList.add('over')})});
+    ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(v){v.preventDefault();drop.classList.remove('over')})});
+    drop.addEventListener('drop',function(v){if(v.dataTransfer)cb(v.dataTransfer.files)});
+  }
+  function tiles(box,opts,def,cb){
+    opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='tile';b.textContent=o[1];b.dataset.v=o[0];
+      b.onclick=function(){sel(o[0]);cb(o[0])};box.appendChild(b)});
+    function sel(v){Array.prototype.forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c.dataset.v===v)})}
+    sel(def);
+  }
+  function iconBtn(l,a,d,f){var el=document.createElement('button');el.type='button';el.className='icon-btn';el.textContent=l;el.setAttribute('aria-label',a);el.disabled=d;el.onclick=f;return el}
+
+  var im=null,ow=0,oh=0,file=null,url=null,outUrl=null,w=$('w'),h=$('h'),go=$('go'),result=$('result');
+  tiles($('pct'),[['25','25%'],['50','50%'],['75','75%'],['100','Original']],'',function(v){if(!im)return;w.value=Math.max(1,Math.round(ow*v/100));h.value=Math.max(1,Math.round(oh*v/100))});
+  w.oninput=function(){if($('lock').checked&&ow)h.value=Math.max(1,Math.round(w.value*oh/ow))};
+  h.oninput=function(){if($('lock').checked&&oh)w.value=Math.max(1,Math.round(h.value*ow/oh))};
+  dropzone($('drop'),$('picker'),async function(fl){
+    var f=fl[0];if(!f||f.type.indexOf('image/')!==0){setStatus('Please choose an image file.',true);return}
+    if(url)URL.revokeObjectURL(url);file=f;url=URL.createObjectURL(f);result.hidden=true;
+    try{im=await loadImage(url);ow=im.naturalWidth;oh=im.naturalHeight;w.value=ow;h.value=oh;go.disabled=false;
+      $('picked').textContent=f.name+' \u00b7 '+ow+' \u00d7 '+oh+' px \u00b7 '+fmt(f.size);setStatus('')}
+    catch(e){im=null;go.disabled=true;setStatus('This image could not be read.',true)}
+  });
+  go.onclick=async function(){
+    var nw=parseInt(w.value,10),nh=parseInt(h.value,10);
+    if(!(nw>=1&&nh>=1&&nw<=10000&&nh<=10000)){setStatus('Enter a width and height between 1 and 10000.',true);return}
+    go.disabled=true;setStatus('Resizing\u2026');await tick();
+    var mime=$('fmt').value,ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[mime],cv=$('prev');
+    cv.width=nw;cv.height=nh;var cx=cv.getContext('2d');
+    if(mime==='image/jpeg'){cx.fillStyle='#fff';cx.fillRect(0,0,nw,nh)}else cx.clearRect(0,0,nw,nh);
+    cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,nw,nh);
+    var blob=await new Promise(function(r){cv.toBlob(r,mime,parseFloat($('q').value))});
+    if(!blob||blob.type!==mime){setStatus('Your browser cannot save this format. Try JPG or PNG.',true);go.disabled=false;return}
+    if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(blob);
+    $('dl').href=outUrl;$('dl').download=file.name.replace(/\.[^.]+$/,'')+'-'+nw+'x'+nh+'.'+ext;
+    $('sDim').textContent=nw+' \u00d7 '+nh;$('sFile').textContent=fmt(blob.size);result.hidden=false;setStatus('Done.',false);go.disabled=false;
+  };
+
+})();
+</script>
+</body>
+</html>
